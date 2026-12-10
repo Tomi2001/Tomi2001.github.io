@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListaEntradas from '../../components/ListaEntradas.astro';
+import { SECCIONES, LISTA_SECCIONES, type Seccion } from '../../consts';
+import { entradasDe } from '../../lib/contenido';
+
+export function getStaticPaths() {
+  return LISTA_SECCIONES.map((seccion) => ({ params: { seccion } }));
+}
+const seccion = Astro.params.seccion as Seccion;
+const info = SECCIONES[seccion];
+const entradas = await entradasDe(seccion);
+---
+<Base titulo={info.nombre} descripcion={info.descripcion}>
+  <h1>{info.nombre}</h1>
+  <p class="intro">{info.descripcion}</p>
+  <ListaEntradas entradas={entradas} />
+</Base>

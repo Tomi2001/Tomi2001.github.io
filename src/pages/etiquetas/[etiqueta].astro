@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListaEntradas from '../../components/ListaEntradas.astro';
+import { todasLasEntradas, slugEtiqueta, type Entrada } from '../../lib/contenido';
+
+export async function getStaticPaths() {
+  const todas = await todasLasEntradas();
+  const grupos = new Map<string, { nombre: string; entradas: Entrada[] }>();
+  for (const e of todas) {
+    for (const t of e.data.etiquetas) {
+      const slug = slugEtiqueta(t);
+      if (!grupos.has(slug)) grupos.set(slug, { nombre: t, entradas: [] });
+      grupos.get(slug)!.entradas.push(e);
+    }
+  }
+  return [...grupos.entries()].map(([etiqueta, g]) => ({ params: { etiqueta }, props: g }));
+}
+const { nombre, entradas } = Astro.props;
+---
+<Base titulo={`Etiqueta: ${nombre}`}>
+  <h1>Etiqueta: {nombre}</h1>
+  <ListaEntradas entradas={entradas} mostrarSeccion />
+</Base>

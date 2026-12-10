@@ -1,0 +1,109 @@
+/* Paleta y medidas. Cambiar aquí para reestilar todo el sitio. */
+:root {
+  --fondo: #fbfaf7;
+  --superficie: #ffffff;
+  --texto: #1d2125;
+  --texto-suave: #5b636b;
+  --borde: #e3e0da;
+  --acento: #b4531f;       /* cobre */
+  --acento-suave: #f4e6dc;
+  --enlace: #1f5f8b;
+  --ancho: 46rem;
+  --radio: 6px;
+  --fuente: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Ubuntu, sans-serif;
+  --fuente-texto: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+  --fuente-mono: ui-monospace, 'JetBrains Mono', 'Cascadia Code', 'DejaVu Sans Mono', monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #15181b;
+    --superficie: #1c2024;
+    --texto: #e4e2dd;
+    --texto-suave: #9aa3ab;
+    --borde: #2d3338;
+    --acento: #e08a55;
+    --acento-suave: #33261d;
+    --enlace: #7db7e0;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 1.25rem; }
+main { padding: 2rem 0 4rem; }
+
+a { color: var(--enlace); text-underline-offset: 0.18em; }
+a:hover { color: var(--acento); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2rem 0 0.75rem; font-weight: 650; }
+h1 { font-size: 2rem; margin-top: 0; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.15rem; }
+img { max-width: 100%; height: auto; border-radius: var(--radio); }
+hr { border: 0; border-top: 1px solid var(--borde); margin: 2rem 0; }
+
+/* Cabecera */
+.cabecera { border-bottom: 1px solid var(--borde); background: var(--superficie); }
+.cabecera .contenedor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; padding-top: 1rem; padding-bottom: 1rem; }
+.marca { font-weight: 700; font-size: 1.15rem; color: var(--texto); text-decoration: none; letter-spacing: 0.01em; }
+.marca span { color: var(--acento); }
+.nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.95rem; }
+.nav a { color: var(--texto-suave); text-decoration: none; padding: 0.15rem 0; border-bottom: 2px solid transparent; }
+.nav a:hover, .nav a[aria-current='page'] { color: var(--texto); border-bottom-color: var(--acento); }
+
+/* Pie */
+.pie { border-top: 1px solid var(--borde); color: var(--texto-suave); font-size: 0.875rem; padding: 1.5rem 0 2.5rem; }
+.pie .contenedor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+.pie a { color: var(--texto-suave); }
+
+/* Listas de entradas */
+.entradas { list-style: none; padding: 0; margin: 0; }
+.entradas li { padding: 1rem 0; border-bottom: 1px solid var(--borde); }
+.entradas li:last-child { border-bottom: 0; }
+.entradas a.titulo { font-weight: 600; font-size: 1.1rem; text-decoration: none; color: var(--texto); }
+.entradas a.titulo:hover { color: var(--acento); }
+.entradas p { margin: 0.25rem 0 0; color: var(--texto-suave); }
+.meta { font-size: 0.85rem; color: var(--texto-suave); display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: center; }
+.etiqueta { display: inline-block; font-size: 0.78rem; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--acento-suave); color: var(--texto); text-decoration: none; }
+.etiqueta:hover { color: var(--acento); }
+.seccion-chip { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--acento); font-weight: 600; text-decoration: none; }
+.borrador-aviso { font-size: 0.75rem; background: #c0392b; color: #fff; padding: 0 0.4rem; border-radius: 3px; }
+
+/* Portada */
+.intro { font-size: 1.15rem; color: var(--texto-suave); max-width: 38rem; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 2rem 0; }
+.tarjeta { display: block; padding: 1rem 1.1rem; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); text-decoration: none; color: var(--texto); border-top: 3px solid var(--acento); }
+.tarjeta:hover { border-color: var(--acento); }
+.tarjeta strong { display: block; margin-bottom: 0.25rem; }
+.tarjeta span { display: block; font-size: 0.9rem; line-height: 1.45; color: var(--texto-suave); }
+
+/* Artículo */
+.articulo header { margin-bottom: 2rem; }
+.articulo header p.descripcion { font-size: 1.15rem; color: var(--texto-suave); margin: 0.5rem 0 0.75rem; }
+.prosa { font-family: var(--fuente-texto); font-size: 1.125rem; line-height: 1.7; }
+.prosa h2, .prosa h3, .prosa h4 { font-family: var(--fuente); }
+.prosa blockquote { margin: 1.5rem 0; padding: 0.25rem 1rem; border-left: 3px solid var(--acento); color: var(--texto-suave); }
+.prosa table { border-collapse: collapse; width: 100%; font-family: var(--fuente); font-size: 0.95rem; display: block; overflow-x: auto; }
+.prosa th, .prosa td { border: 1px solid var(--borde); padding: 0.4rem 0.6rem; text-align: left; }
+.prosa th { background: var(--superficie); }
+.prosa .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+code { font-family: var(--fuente-mono); font-size: 0.88em; }
+:not(pre) > code { background: var(--acento-suave); padding: 0.1em 0.35em; border-radius: 4px; }
+pre { padding: 1rem; border-radius: var(--radio); overflow-x: auto; border: 1px solid var(--borde); font-size: 0.9rem; line-height: 1.5; }
+.astro-code, .astro-code span { background-color: var(--superficie) !important; }
+@media (prefers-color-scheme: dark) {
+  .astro-code, .astro-code span { color: var(--shiki-dark) !important; font-style: var(--shiki-dark-font-style) !important; }
+  .astro-code { background-color: var(--superficie) !important; }
+}
+.ficha { font-family: var(--fuente); font-size: 0.9rem; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 0.75rem 1rem; margin: 0 0 2rem; display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; }
+.ficha dt { color: var(--texto-suave); }
+.ficha dd { margin: 0; }
+.portada-img { margin: 0 0 2rem; }

@@ -1,0 +1,6 @@
+---
+interface Props { fecha: Date }
+const { fecha } = Astro.props;
+const texto = fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<time datetime={fecha.toISOString()}>{texto}</time>

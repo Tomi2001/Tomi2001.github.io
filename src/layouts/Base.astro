@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import { SITIO, SECCIONES, LISTA_SECCIONES } from '../consts';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  imagen?: string;
+}
+const { titulo, descripcion = SITIO.descripcion, imagen } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} · ${SITIO.titulo}` : SITIO.titulo;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const ruta = Astro.url.pathname;
+const activa = (href: string) => (ruta === href || ruta.startsWith(href) ? 'page' : undefined);
+const anio = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={SITIO.idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="author" content={SITIO.autor} />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITIO.titulo} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    {imagen && <meta property="og:image" content={new URL(imagen, Astro.site)} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor">
+        <a class="marca" href="/">FF <span>Tomás</span></a>
+        <nav class="nav" aria-label="Secciones">
+          {LISTA_SECCIONES.map((s) => (
+            <a href={`/${s}/`} aria-current={activa(`/${s}/`)}>{SECCIONES[s].nombre}</a>
+          ))}
+          <a href="/sobre-mi/" aria-current={activa('/sobre-mi/')}>Sobre mí</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="contenedor">
+        <slot />
+      </div>
+    </main>
+    <footer class="pie">
+      <div class="contenedor">
+        <span>© {anio} {SITIO.autor}</span>
+        <span><a href="/rss.xml">RSS</a> · <a href="/etiquetas/">Etiquetas</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+---
+import 'katex/dist/katex.min.css';
+import Base from './Base.astro';
+import Fecha from '../components/Fecha.astro';
+import { SECCIONES } from '../consts';
+import { slugEtiqueta, type Entrada } from '../lib/contenido';
+
+interface Props { entrada: Entrada }
+const { entrada } = Astro.props;
+const d = entrada.data as Entrada['data'] & {
+  certificado?: string; modulo?: string; nivel?: string; estado?: string; repositorio?: string;
+};
+const ficha: [string, string | undefined][] = [
+  ['Certificado', d.certificado],
+  ['Módulo', d.modulo],
+  ['Nivel', d.nivel],
+  ['Estado', entrada.collection === 'laboratorio' ? d.estado : undefined],
+];
+const filasFicha = ficha.filter(([, v]) => v);
+---
+<Base titulo={d.titulo} descripcion={d.descripcion} imagen={d.imagen}>
+  <article class="articulo">
+    <header>
+      <a class="seccion-chip" href={`/${entrada.collection}/`}>{SECCIONES[entrada.collection].nombre}</a>
+      <h1>{d.titulo}</h1>
+      <p class="descripcion">{d.descripcion}</p>
+      <div class="meta">
+        <Fecha fecha={d.fecha} />
+        {d.actualizado && <span>· actualizado <Fecha fecha={d.actualizado} /></span>}
+        {d.borrador && <span class="borrador-aviso">borrador</span>}
+        {d.etiquetas.map((t) => <a class="etiqueta" href={`/etiquetas/${slugEtiqueta(t)}/`}>{t}</a>)}
+      </div>
+    </header>
+    {(filasFicha.length > 0 || d.repositorio) && (
+      <dl class="ficha">
+        {filasFicha.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+        {d.repositorio && (<><dt>Código</dt><dd><a href={d.repositorio}>{d.repositorio}</a></dd></>)}
+      </dl>
+    )}
+    {d.imagen && <img class="portada-img" src={d.imagen} alt="" />}
+    <div class="prosa">
+      <slot />
+    </div>
+  </article>
+</Base>

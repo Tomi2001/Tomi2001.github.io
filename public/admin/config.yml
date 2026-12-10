@@ -1,0 +1,106 @@
+# Configuración del panel de edición (Sveltia CMS).
+# Cada colección corresponde a una carpeta de src/content/ y sus campos
+# deben coincidir con el esquema de src/content.config.ts.
+
+backend:
+  name: github
+  repo: Tomi2001/Tomi2001.github.io
+  branch: main
+  commit_messages:
+    create: 'Nueva entrada en {{collection}}: {{slug}}'
+    update: 'Editar {{collection}}: {{slug}}'
+    delete: 'Borrar {{collection}}: {{slug}}'
+    uploadMedia: 'Subir imagen {{path}}'
+    deleteMedia: 'Borrar imagen {{path}}'
+
+site_url: https://tomi2001.github.io
+media_folder: public/img
+public_folder: /img
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: blog
+    label: Blog
+    label_singular: Entrada
+    folder: src/content/blog
+    create: true
+    slug: '{{slug}}'
+    summary: '{{fecha}} · {{titulo}}'
+    sortable_fields: [fecha, titulo]
+    preview_path: blog/{{slug}}/
+    # Los campos de esta primera colección llevan anclas (&nombre) que reutilizan las demás (*nombre)
+    fields:
+      - &titulo { label: Título, name: titulo, widget: string }
+      - &descripcion { label: Descripción (una frase), name: descripcion, widget: string }
+      - &fecha { label: Fecha, name: fecha, widget: datetime, time_format: false, format: YYYY-MM-DD }
+      - &etiquetas { label: Etiquetas, name: etiquetas, widget: list, required: false, default: [] }
+      - &imagen { label: Imagen de cabecera, name: imagen, widget: image, required: false }
+      - &borrador { label: Borrador (no se publica), name: borrador, widget: boolean, default: false, required: false }
+      - &cuerpo { label: Texto, name: body, widget: markdown }
+
+  - name: materiales
+    label: Materiales didácticos
+    label_singular: Material
+    folder: src/content/materiales
+    create: true
+    slug: '{{slug}}'
+    summary: '{{fecha}} · {{titulo}}'
+    sortable_fields: [fecha, titulo]
+    preview_path: materiales/{{slug}}/
+    fields:
+      - *titulo
+      - *descripcion
+      - *fecha
+      - { label: Certificado (p. ej. ELEQ0311), name: certificado, widget: string, required: false }
+      - { label: Módulo (p. ej. MF1442_3), name: modulo, widget: string, required: false }
+      - { label: Nivel, name: nivel, widget: select, options: [básico, intermedio, avanzado], required: false }
+      - *etiquetas
+      - *imagen
+      - *borrador
+      - *cuerpo
+
+  - name: laboratorio
+    label: Laboratorio
+    label_singular: Proyecto
+    folder: src/content/laboratorio
+    create: true
+    slug: '{{slug}}'
+    summary: '{{fecha}} · {{titulo}} ({{estado}})'
+    sortable_fields: [fecha, titulo]
+    preview_path: laboratorio/{{slug}}/
+    fields:
+      - *titulo
+      - *descripcion
+      - *fecha
+      - { label: Estado, name: estado, widget: select, options: [idea, en curso, terminado], default: en curso }
+      - { label: Repositorio de código (URL), name: repositorio, widget: string, required: false }
+      - *etiquetas
+      - *imagen
+      - *borrador
+      - *cuerpo
+
+  - name: notas
+    label: Notas y lecturas
+    label_singular: Nota
+    folder: src/content/notas
+    create: true
+    slug: '{{slug}}'
+    summary: '{{fecha}} · {{titulo}}'
+    sortable_fields: [fecha, titulo]
+    preview_path: notas/{{slug}}/
+    fields: [*titulo, *descripcion, *fecha, *etiquetas, *imagen, *borrador, *cuerpo]
+
+  - name: paginas
+    label: Páginas
+    files:
+      - name: sobre-mi
+        label: Sobre mí
+        file: src/pages/sobre-mi.md
+        fields:
+          - { name: layout, widget: hidden, default: ../layouts/Pagina.astro }
+          - *titulo
+          - *descripcion
+          - *cuerpo

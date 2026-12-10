@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import EntradaLayout from '../../layouts/Entrada.astro';
+import { LISTA_SECCIONES } from '../../consts';
+import { entradasDe, type Entrada } from '../../lib/contenido';
+
+export async function getStaticPaths() {
+  const rutas = [];
+  for (const seccion of LISTA_SECCIONES) {
+    for (const entrada of await entradasDe(seccion)) {
+      rutas.push({ params: { seccion, id: entrada.id }, props: { entrada } });
+    }
+  }
+  return rutas;
+}
+const { entrada } = Astro.props as { entrada: Entrada };
+const { Content } = await render(entrada);
+---
+<EntradaLayout entrada={entrada}>
+  <Content />
+</EntradaLayout>

@@ -1,0 +1,37 @@
+---
+import Fecha from './Fecha.astro';
+import { SECCIONES } from '../consts';
+import { urlDe, slugEtiqueta, type Entrada } from '../lib/contenido';
+
+interface Props {
+  entradas: Entrada[];
+  mostrarSeccion?: boolean;
+}
+const { entradas, mostrarSeccion = false } = Astro.props;
+---
+{entradas.length === 0 ? (
+  <p class="meta">Todavía no hay nada publicado aquí.</p>
+) : (
+  <ul class="entradas">
+    {entradas.map((e) => (
+      <li>
+        <div class="meta">
+          {mostrarSeccion && (
+            <a class="seccion-chip" href={`/${e.collection}/`}>{SECCIONES[e.collection].nombre}</a>
+          )}
+          <Fecha fecha={e.data.fecha} />
+          {e.data.borrador && <span class="borrador-aviso">borrador</span>}
+        </div>
+        <a class="titulo" href={urlDe(e)}>{e.data.titulo}</a>
+        <p>{e.data.descripcion}</p>
+        {e.data.etiquetas.length > 0 && (
+          <div class="meta" style="margin-top:0.4rem">
+            {e.data.etiquetas.map((t) => (
+              <a class="etiqueta" href={`/etiquetas/${slugEtiqueta(t)}/`}>{t}</a>
+            ))}
+          </div>
+        )}
+      </li>
+    ))}
+  </ul>
+)}
