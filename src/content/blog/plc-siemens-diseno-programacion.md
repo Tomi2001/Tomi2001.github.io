@@ -3,7 +3,7 @@ titulo: "PLCs de Siemens: del problema al programa"
 descripcion: Cómo se diseña un sistema con autómata Siemens, cómo se configura el hardware y qué instrucciones básicas se usan desde STEP 5 hasta TIA Portal.
 fecha: 2026-12-12
 etiquetas: [plc, siemens, automatización]
-borrador: true
+borrador: false
 ---
 
 Un autómata programable resuelve un problema industrial concreto: arrancar una cinta, llenar un depósito, secuenciar una prensa. El programa es solo una parte. Antes hay que entender el proceso, elegir el hardware y configurarlo; después, probar y documentar. Esta entrada recorre esas fases con autómatas Siemens.
