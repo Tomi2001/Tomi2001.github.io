@@ -3,7 +3,7 @@ export const SITIO = {
   titulo: 'FF Tomás',
   autor: 'Faustino Fernando Tomás Iglesias',
   descripcion:
-    'Electrónica, automatismos, formación profesional y otras cosas que me interesan. Desde Gijón.',
+    'Electrónica, automatismos, formación profesional y otras cosas interesantes.',
   idioma: 'es',
 };
 
